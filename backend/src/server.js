@@ -37,7 +37,13 @@ app.use("/api/chat", chatRoutes);
 app.use(express.static(path.join(__dirname, "../../frontend/dist")));
 
 app.get("*", (req, res) => {
-  res.sendFile(path.join(__dirname, "../../frontend", "dist", "index.html"));
+  const filePath = path.join(__dirname, "../../frontend", "dist", "index.html");
+  res.sendFile(filePath, (err) => {
+    if (err) {
+      console.error("Error serving index.html. Path was:", filePath, err);
+      res.status(500).send("Frontend not built. Please run npm run build. Attempted to serve: " + filePath);
+    }
+  });
 });
 
 if (process.env.NODE_ENV !== "production" || !process.env.VERCEL) {
