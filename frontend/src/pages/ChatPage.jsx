@@ -49,7 +49,7 @@ const ChatPage = () => {
           {
             id: authUser._id,
             name: authUser.fullName,
-            image: authUser.profilePic || "https://avatar.iran.liara.run/public/boy",
+            image: authUser.profilePic || "/avatar.png",
           },
           tokenData.token
         );
